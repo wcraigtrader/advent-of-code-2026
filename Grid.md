@@ -29,20 +29,20 @@ We can do better by using `complex` numbers as the keys by using the `real` port
 
 ## Grid constructor
 
-`Grid(source: Optional[list[str] | Grid] = None, **keywords)`
+`Grid(source: list[str] | None | Grid] = None, **keywords)`
 
-* source: Either a list of strings representing the initial data, or another Grid
+* `source`: Either a list of strings representing the initial data, or another Grid
 
 keywords:
 
-* `sparse`: bool = False, If True, then only non-None values will be stored in the Grid.
-* `offset`: int = 0, A positive integer, which if set, extends the Grid boundaries in all directions.
-* `origin`: str = 'ul', Indicates where the origin of the grid is (ul = Upper Left, ll=Lower Left).
-* `default`: Any = None, Value to return for values that aren't represented in a sparse Grid
-* `dynamic`: bool = False, If True, Grid boundaries will expand as data is added, otherwise boundaries are fixed.
-* `empty`: bool = False, If True, when initializing from another Grid, will start with an empty grid instead of copying data.
-* `transpose`: bool = False, If True, when initializing, swap the row and column addresses.
-* `conversion`: Callable = None, If set, use this conversion on each element as the Grid is initialized
+* `sparse: bool` = `False`, If True, then only non-None values will be stored in the Grid.
+* `offset: int` = `0`, A positive integer, which if set, extends the Grid boundaries in all directions.
+* `origin: str` = `'ul'`, Indicates where the origin of the grid is (`ul` = Upper Left, `ll`=Lower Left).
+* `default: Any` = `None`, Value to return for values that aren't represented in a sparse Grid
+* `dynamic: bool` = `False`, If True, Grid boundaries will expand as data is added, otherwise boundaries are fixed.
+* `empty: bool` = `False`, If True, when initializing from another Grid, will start with an empty grid instead of copying data.
+* `transpose: bool` = `False`, If True, when initializing, swap the row and column addresses.
+* `conversion: Callable` = `None`, If set, use this conversion on each element as the Grid is initialized
 
 ## Grid behaviors
 
