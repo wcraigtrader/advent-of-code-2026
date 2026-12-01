@@ -50,19 +50,16 @@ class Puzzle:
 
     # ----- Useful methods for parsing data files -----------------------------
 
-    def open(self, filename: str, mode: str = 'r') -> IO:
-        return open(os.path.join(self.base, filename), mode)
-
     def read_blob(self, filename: str) -> str:
         """Read a data file, returning its entire contents as a string"""
 
-        with self.open(filename) as df:
+        with self._open(filename) as df:
             return df.read()
 
     def read_lines(self, filename: str) -> Data:
         """Read a data file, returning a list, one entry per line"""
 
-        with self.open(filename) as df:
+        with self._open(filename) as df:
             return df.readlines()
 
     def read_stripped(self, filename: str) -> Data:
@@ -75,40 +72,34 @@ class Puzzle:
 
         return self.read_blob(filename).strip().split(sep)
 
-    @staticmethod
-    def get_factory_method(factory: Callable) -> Callable:
-        if hasattr(factory, 'factory'):
-            return factory.factory
-        elif hasattr(factory, 'parse'):
-            return factory.parse
-        else:
-            return factory
-
     def read_factory(self, filename: str, factory: Callable) -> Data:
         """Read a data file as stripped lines, returning a single object created by the factory"""
-        method: Callable = self.get_factory_method(factory)
+        method: Callable = self._get_factory_method(factory)
         return method(self.read_stripped(filename))
 
     def read_factory_list(self, filename: str, factory: Callable) -> Data:
         """Read a data file as stripped lines, returning a list of objects created by factory"""
-        method: Callable = self.get_factory_method(factory)
+        method: Callable = self._get_factory_method(factory)
         return list(map(method, self.read_stripped(filename)))
 
     def read_factory_lines(self, filename: str, factory: Callable) -> Data:
         """Read a data file as bare lines, returning a single object created by the factory"""
-        method: Callable = self.get_factory_method(factory)
+        method: Callable = self._get_factory_method(factory)
         return method(self.read_lines(filename))
 
     def read_bytes(self, filename: str) -> Data:
-        with self.open(filename, 'rb') as df:
+        with self._open(filename, 'rb') as df:
             return df.read().splitlines()
 
     def read_bytearrays(self, filename: str) -> Data:
         return [bytearray(row) for row in self.read_bytes(filename)]
 
     def read_bytes_split(self, filename: str, sep: bytes) -> Data:
-        with self.open(filename, 'rb') as df:
+        with self._open(filename, 'rb') as df:
             return df.read().strip().split(sep)
+
+    def _open(self, filename: str, mode: str = 'r') -> IO:
+        return open(os.path.join(self.base, filename), mode)
 
     def data_path(self, filename: str, extension: str) -> str:
         name: str = filename.replace('.data', extension)
@@ -118,10 +109,19 @@ class Puzzle:
     def current_path(self, extension: str = '.out') -> str:
         return self.data_path(self.currentfile, extension)
 
+    @staticmethod
+    def _get_factory_method(factory: Callable) -> Callable:
+        if hasattr(factory, 'factory'):
+            return factory.factory
+        elif hasattr(factory, 'parse'):
+            return factory.parse
+        else:
+            return factory
+
     # ----- Test runner -------------------------------------------------------
 
     @staticmethod
-    def data_length(data: Any) -> int:
+    def _data_length(data: Any) -> int:
         return 1 if not hasattr(data, '__len__') else len(data)
 
     def create_data(self, type: str, filename: str) -> Data:
@@ -147,13 +147,13 @@ class Puzzle:
             self.start()
             self.tests: list[Data] = [self.create_data('test', tf) for tf in self.testfiles]
             self.stop()
-            print(f'{self.elapsed_}: parsed test data {[self.data_length(t) for t in self.tests]}')
+            print(f'{self.elapsed_}: parsed test data {[self._data_length(t) for t in self.tests]}')
 
             if not self.testonly:
                 self.start()
                 self.data = self.create_data('real', self.datafile)
                 self.stop()
-                print(f'{self.elapsed_}: parsed real data [{self.data_length(self.data)}]')
+                print(f'{self.elapsed_}: parsed real data [{self._data_length(self.data)}]')
 
             skip: bool = keywords.get('skip', False)
 
