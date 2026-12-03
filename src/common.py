@@ -4,6 +4,7 @@ from dataclasses import dataclass, field        # noqa: F401
 from functools import cache, cached_property    # noqa: F401
 
 from grid import *      # noqa: F401
+from puzzle import *    # noqa: F401
 from runner import *    # noqa: F401
 from search import *    # noqa: F401
 

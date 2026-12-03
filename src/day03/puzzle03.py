@@ -50,7 +50,7 @@ class TreeMap(Grid):
 
 
 class Day03(Puzzle):
-    """Solution for day 03"""
+    """Solution for day 03 (Foggy Forest)"""
 
     def parse_data(self, filename: str) -> Data:
         return TreeMap(self.read_stripped(filename))
@@ -62,17 +62,15 @@ class Day03(Puzzle):
         return data.check_all_rotated_squares()
 
 
-puzzle = Day03(
-    'real.data',
-    'test01.data', 'test02.data', 'test03.data', 'test04.data',
-    'test05.data', 'test06.data', 'test07.data', 'test08.data',
-    'test09.data', 'test10.data',
-    'test11.data', 'test12.data', 'test13.data', 'test14.data',
-    'test15.data', 'test16.data',
-    'test17.data', 'test18.data',
-)
+runner = Runner(Day03, 'real.data',
+                'test01.data', 'test02.data', 'test03.data', 'test04.data',
+                'test05.data', 'test06.data', 'test07.data', 'test08.data',
+                'test09.data', 'test10.data',
+                'test11.data', 'test12.data', 'test13.data', 'test14.data',
+                'test15.data', 'test16.data', 'test17.data', 'test18.data',
+                )
 
-puzzle.run(
+runner.run(
     [1, 1, 1, 1, 2, 2, 2, 2, 5, 30, None, None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None, None, None, None, 1, 1, 1, 1, 6, 6, 5, 196]
 )

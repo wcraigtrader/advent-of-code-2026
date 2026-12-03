@@ -33,8 +33,8 @@ make
       def part2(self, data: Data) -> PuzzleResult:
           return 0
 
-   puzzle = DayXX()
-   puzzle.run()
+   runner = Runner(DayXX)
+   runner.run()
    ```
 1. The constuctor is used to define the data files. The first argument is the actual data file name; subsequent arguments are for test data file names. If called without arguments, it defaults to `'real.data', 'test.data'`.
 1. The `run` method will first call `parse_data` method for each data file, then it will call the solution methods (`part1` and `part2`) for the test and actual data files.
@@ -55,23 +55,23 @@ The expectations can be specified as follows:
 ## Test examples
 
 ```python
-puzzle = Day01()
-puzzle.run(8)
+runner = Runner(Day01)
+runner.run(8)
 ```
 
 `part1` will be tested with `test.data`, expecting `8`.  
 
 ```python
-puzzle = Day01()
-puzzle.run(8, 2286)
+runner = Runner(Day01)
+runner.run(8, 2286)
 ```
 
 `part1` will be tested with `test.data`, expecting `8`.  
 `part2` will be tested with `test.data`, expecting `2286`. 
 
 ```python
-puzzle = Day01('real.data', 'test1.data', 'test2.data')
-puzzle.run([142, None], [None, 281])
+runner = Runner(Day01, 'real.data', 'test1.data', 'test2.data')
+runner.run([142, None], [None, 281])
 ```
 
 `part1` will be tested with `test1.data`, expecting `142`.  

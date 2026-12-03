@@ -24,5 +24,5 @@ class Day01(Puzzle):
         return result
 
 
-puzzle = Day01()
-puzzle.run(186276, 193050)
+runner = Runner(Day01)
+runner.run(186276, 193050)

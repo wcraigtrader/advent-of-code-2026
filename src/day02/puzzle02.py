@@ -61,11 +61,10 @@ class Day02(Puzzle):
         return self.travelled(self.rearrange(data))
 
 
-puzzle = Day02(
-    'real.data',
-    'test1.data', 'test2.data', 'test3.data', 'test4.data',
-    'test5.data', 'test6.data', 'test7.data', 'test8.data')
-puzzle.run(
+runner = Runner(Day02, 'real.data',
+                'test1.data', 'test2.data', 'test3.data', 'test4.data',
+                'test5.data', 'test6.data', 'test7.data', 'test8.data')
+runner.run(
     [16, 11, 30, 35, None, None, None, None],
     [None, None, None, None, 32, 33, 55, 103]
 )

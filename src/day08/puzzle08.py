@@ -4,7 +4,7 @@ from common import *
 
 
 class Day08(Puzzle):
-    """Solution for day 08"""
+    """Solution for day 08 ()"""
 
     def parse_data(self, filename: str) -> Data:
         return self.read_stripped(filename)
@@ -16,5 +16,5 @@ class Day08(Puzzle):
         return 0
 
 
-puzzle = Day08()
-puzzle.run()
+runner = Runner(Day08)
+runner.run()
