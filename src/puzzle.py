@@ -5,15 +5,17 @@ import sys
 
 from typing import Any, IO, Callable
 
+from timer import Timer
 
 Data = list | Any
 PuzzleResult = int | dict | list
 
 
-class Puzzle:
+class Puzzle(Timer):
     """This is a framework for solving each day's puzzle"""
 
-    def __init__(self) -> None:
+    def __init__(self, runner) -> None:
+        self.runner = runner
         self.base: str = os.path.dirname(sys.argv[0])
         self.currentfile = ''
 

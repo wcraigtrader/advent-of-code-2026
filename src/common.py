@@ -7,6 +7,7 @@ from grid import *      # noqa: F401
 from puzzle import *    # noqa: F401
 from runner import *    # noqa: F401
 from search import *    # noqa: F401
+from timer import *     # noqa: F401
 
 
 if __name__ == '__main__':
